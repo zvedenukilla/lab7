@@ -1,26 +1,52 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div id="app">
+    <HostInfo />
+    <BookingForm :offers="offers" @add-booking="addBooking" />
+    <BookingList :bookings="bookings" />
+  </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import HostInfo from "./components/Host.vue";
+import BookingForm from "./components/BookingForm.vue";
+import BookingList from "./components/BookingList.vue";
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    HelloWorld
+    HostInfo,
+    BookingForm,
+    BookingList
+  },
+  data() {
+    return {
+      offers: [
+        { id: 1, name: "Стандартний тур", price: 500000 },
+        { id: 2, name: "VIP-тур", price: 1000000 },
+        { id: 3, name: "Сімейний пакет", price: 1800000 }
+      ],
+      bookings: []
+    };
+  },
+  methods: {
+    addBooking(booking) {
+      this.bookings.push(booking);
+    }
   }
-}
+};
 </script>
 
 <style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
 }
 </style>
